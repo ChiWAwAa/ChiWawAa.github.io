@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paëlla Pablo | Traiteur et marchés</title>
+    <meta name="description" content="Découvrez l'excellence culinaire du sud de la France avec Paëlla Pablo, Rôtisserie de Sasha et Pouletterie de Rachel. Expérience gastronomique unique et authentique.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'noir': '#0A0A0A',
+                        'brun': '#3C2A1E',
+                        'orange-dore': '#D4A017',
+                        'creme': '#F5F1E6',
+                        'orange-dore': '#C0392B',   // rouge orangé profond
+'orange-pale': '#F2B4A8'    // version douce pour hover/fonds
+
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                        'parallax': 'parallax 20s linear infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        parallax: {
+                            '0%': { transform: 'translateY(0)' },
+                            '100%': { transform: 'translateY(-50%)' }
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-overlay': 'linear-gradient(to bottom, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.3) 50%, rgba(10, 10, 10, 0.7) 100%)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .parallax-container {
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .parallax-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 150%;
+            object-fit: cover;
+            animation: parallax 20s linear infinite;
+        }
+        
+        .header-transparent {
+            background: transparent;
+            transition: all 0.4s ease;
+        }
+        
+        .header-solid {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .image-slider {
+            display: flex;
+            animation: slide 30s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* =====================
+   SLIDER — OPTIMISATION
+===================== */
+
+.image-slider {
+  will-change: transform;
+}
+
+.image-slider:hover {
+  animation-play-state: paused;
+}
+
+.image-slider img {
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.image-slider img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 20px 40px rgba(0,0,0,.35);
+  z-index: 10;
+}
+
+/* Mobile : ralentir */
+@media (max-width: 600px) {
+  .image-slider {
+    animation-duration: 45s;
+  }
+}
+
+.image-slider {
+  display: flex;
+  width: max-content;
+}
+
+
+    </style>
+</head>
+<body class="min-h-screen bg-creme text-brun font-sans">
+    <!-- Header -->
+    <header id="main-header" class="header-transparent fixed w-full z-50 py-4">
+        <div class="container mx-auto px-4">
+            <nav class="flex items-center justify-between">
+                <img 
+                    src="photos/poulet.PNG"
+                    alt="Logo Paella Pablo"
+                    class="w-16 h-16 rounded-full object-cover"
+                />
+
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#activites" class="text-creme hover:text-orange-dore transition-colors duration-300 font-medium">Nos Activités</a>
+                    <a href="#galerie" class="text-creme hover:text-orange-dore transition-colors duration-300 font-medium">Galerie</a>
+                    <a href="#traiteur" class="text-creme hover:text-orange-dore transition-colors duration-300 font-medium">Événements</a>
+                    <a href="#contact" class="text-creme hover:text-orange-dore transition-colors duration-300 font-medium">Contact</a>
+                    <button onclick="handleReservation()" class="bg-orange-dore text-noir px-6 py-2 rounded-full font-medium hover:bg-orange-pale transition-all duration-300 transform hover:scale-105">
+                        Réserver
+                    </button>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-creme">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </nav>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden mt-4 bg-noir/95 backdrop-blur-sm rounded-lg p-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#activites" class="text-creme hover:text-orange-dore transition-colors duration-300 font-medium py-2">Nos Activités</a>
+                    <a href="#galerie" class="text-creme hover:text-orange-dore transition-colors duration-300 font-medium py-2">Galerie</a>
+                    <a href="#traiteur" class="text-creme hover:text-orange-dore transition-colors duration-300 font-medium py-2">Événements</a>
+                    <a href="#contact" class="text-creme hover:text-orange-dore transition-colors duration-300 font-medium py-2">Contact</a>
+                    <button onclick="handleReservation()" class="bg-orange-dore text-noir px-6 py-2 rounded-full font-medium hover:bg-orange-pale transition-all duration-300">
+                        Réserver
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="parallax-container">
+        <img src="photos/rachel.jpeg" alt="Présentation culinaire artisanale du sud de la France" class="parallax-image" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-overlay"></div>
+        <div class="relative z-10 h-full flex items-center">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl animate-fade-in">
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif text-creme mb-6 leading-tight">
+                        <span class="text-orange-dore">Paella</span> Pablo<br>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-creme/90 mb-8 font-light max-w-2xl">
+                        Paëllas géantes, rôtisserie & volailles près de Montpellier.
+
+
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToSection('activites')" class="bg-orange-dore text-noir px-8 py-3 rounded-full font-medium hover:bg-orange-pale transition-all duration-300 transform hover:scale-105 text-lg">
+                            Découvrir nos activités
+                        </button>
+                        <button onclick="handleReservation()" class="bg-transparent border-2 border-creme text-creme px-8 py-3 rounded-full font-medium hover:bg-creme/10 transition-all duration-300 text-lg">
+                            Réserver un événement
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+            <svg class="w-6 h-6 text-creme animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Activités Section -->
+    <section id="activites" class="py-20 bg-creme">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-slide-up">
+                <h2 class="text-3xl md:text-4xl font-serif text-brun mb-4">Nos </h2>
+                <p class="text-brun-clair text-lg max-w-2xl mx-auto">
+                    Trois établissements, trois ambiances, une même exigence de qualité et d'authenticité.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Paëlla Pablo -->
+                <div onclick="handleActivityClick(1)" class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg cursor-pointer group animate-slide-up" style="animation-delay: 0.1s">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="photos/facade3.png" alt="Paëlla traditionnelle espagnole préparée artisanalement" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-orange-dore text-noir px-4 py-1 rounded-full text-sm font-medium">Lunel</span>
+                            <span class="bg-orange-dore text-noir px-4 py-1 rounded-full text-sm font-medium">Maugio</span>
+                            <span class="bg-orange-dore text-noir px-4 py-1 rounded-full text-sm font-medium">Somierres</span>
+                            <span class="bg-orange-dore text-noir px-4 py-1 rounded-full text-sm font-medium">Montpellier</span>
+
+
+
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-serif text-brun mb-2">Paëlla Pablo</h3>
+                        <p class="text-brun-clair mb-4">
+                            Paella Pablo
+                        </p>
+                        <div class="flex items-center text-orange-dore font-medium group-hover:translate-x-2 transition-transform duration-300">
+                            <span>Découvrir la carte</span>
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rôtisserie de Sasha -->
+                <div onclick="handleActivityClick(2)" class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg cursor-pointer group animate-slide-up" style="animation-delay: 0.2s">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="photos/facade2.jpeg" alt="Rôtisserie artisanale avec viandes de qualité" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-orange-dore text-noir px-4 py-1 rounded-full text-sm font-medium">Baillargues</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-serif text-brun mb-2">Rôtisserie de Sasha</h3>
+                        <p class="text-brun-clair mb-4">
+                            La perfection du rôti, lentement tourné au feu de bois pour une saveur unique.
+                        </p>
+                        <div class="flex items-center text-orange-dore font-medium group-hover:translate-x-2 transition-transform duration-300">
+                            <span>Explorer les menus</span>
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pouletterie de Rachel -->
+                <div onclick="handleActivityClick(3)" class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg cursor-pointer group animate-slave-up" style="animation-delay: 0.3s">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="photos/pp-facade.jpeg" alt="Poulet fermier préparé avec des herbes de Provence" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-orange-dore text-noir px-4 py-1 rounded-full text-sm font-medium">Lunel-viel</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-serif text-brun mb-2">Pouletterie de Rachel</h3>
+                        <p class="text-brun-clair mb-4">
+                            L'excellence du poulet fermier, élevé en plein air et préparé avec passion.
+                        </p>
+                        <div class="flex items-center text-orange-dore font-medium group-hover:translate-x-2 transition-transform duration-300">
+                            <span>Voir les spécialités</span>
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerie Immersive -->
+    <section id="galerie" class="py-20 bg-noir">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif text-creme mb-4">Notre Univers Culinaire</h2>
+                <p class="text-creme/70 text-lg max-w-2xl mx-auto">
+                    Une immersion visuelle dans l'artisanat et la passion qui animent nos cuisines.
+                </p>
+            </div>
+            
+            <div class="relative h-96 overflow-hidden rounded-2xl">
+                <div class="image-slider">
+                    <div class="flex space-x-4">
+                        <img src="photos/retouche.png" alt="Préparation artisanale de paëlla" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                        <img src="photos/retouche2.jpg" alt="Rôtisserie traditionnelle au feu de bois" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                        <img src="photos/retouche3.jpg" alt="Poulet fermier et herbes de Provence" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                        <img src="photos/retouche4.jpg" alt="Table dressée pour un repas gastronomique" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                        <img src="photos/retouche5.jpg" alt="Produits frais du marché méditerranéen" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                        <img src="photos/retouche6.jpg" alt="Chef artisan au travail" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="flex space-x-4">
+                        <img src="photos/retouche7.jpg" alt="Détail de présentation culinaire" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                        <img src="photos/retouche8.jpg" alt="Ambiance chaleureuse de restaurant" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                        <img src="photos/retouche9.jpg" alt="Vue sur cuisine ouverte" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                        <img src="photos/retouche10.jpg" alt="Desserts artisanaux" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                        <img src="photos/retouche11.jpg" alt="Vin et fromages de la région" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                        <img src="photos/retouche12.jpg" alt="Terrase ensoleillée" class="w-80 h-96 object-cover rounded-lg" loading="lazy">
+                    </div>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-noir via-transparent to-noir"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Événements Traiteur -->
+    <section id="traiteur" class="py-20 bg-creme">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-slide-up">
+                    <h2 class="text-3xl md:text-4xl font-serif text-brun mb-6">Événements Sur Mesure</h2>
+                    <p class="text-brun-clair text-lg mb-6">
+                        Faites de vos moments spéciaux des souvenirs inoubliables avec notre service traiteur d'exception. 
+                        Mariages, séminaires, anniversaires ou dîners privés, nous créons l'expérience culinaire parfaite 
+                        pour votre événement.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="bg-orange-pale p-2 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-orange-dore" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-brun mb-1">Menu Personnalisé</h4>
+                                <p class="text-brun-clair">Création sur mesure selon vos goûts et votre budget</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-orange-pale p-2 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-orange-dore" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-brun mb-1">Service Complet</h4>
+                                <p class="text-brun-clair">De la préparation au service, tout est géré par nos équipes</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-orange-pale p-2 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-orange-dore" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-brun mb-1">Produits d'Exception</h4>
+                                <p class="text-brun-clair">Ingrédients sélectionnés chez les meilleurs producteurs locaux</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="handleReservation()" class="bg-orange-dore text-noir px-8 py-4 rounded-full font-medium hover:bg-orange-pale transition-all duration-300 transform hover:scale-105 text-lg w-full lg:w-auto">
+                        <div class="flex items-center justify-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            Demander un devis personnalisé
+                        </div>
+                    </button>
+                </div>
+                
+                <div class="relative animate-slide-up" style="animation-delay: 0.2s">
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                        <img src="photos/event.jpg" alt="Réception événementielle avec service traiteur" class="w-full h-64 object-cover" loading="lazy">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-serif text-brun mb-4">Événements</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center">
+                                    <svg class="w-5 h-5 text-orange-dore mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span class="text-brun-clair">Toute l'année - Soirée comme Mariages</span>
+                                </div>
+                                <div class="flex items-center">
+                                    
+                                </div>
+                                <div class="flex items-center">
+                                    <svg class="w-5 h-5 text-orange-dore mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span class="text-brun-clair">Places limitées - Réservation obligatoire</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-4 -right-4 bg-orange-dore text-noir px-4 py-2 rounded-full font-medium animate-float">
+                        Événement Premium
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Footer -->
+    <footer class="bg-noir text-creme py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <img 
+                    src="photos/poulet.PNG"
+                    alt="Logo Paella Pablo"
+                    class="w-16 h-16 rounded-full object-cover"
+                />
+                    <p class="text-creme/70 text-sm">
+                        Paëlla Pabo
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-lg mb-4">Nos Établissements</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-creme/70 hover:text-orange-dore transition-colors duration-300">Paëlla Pablo - 
+                            
+                        </a></li>
+                        <li><a href="#" class="text-creme/70 hover:text-orange-dore transition-colors duration-300">Rôtisserie de Sasha - Baillairgues</a></li>
+                        <li><a href="#" class="text-creme/70 hover:text-orange-dore transition-colors duration-300">Pouletterie de Rachel - Lunel-viel</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-lg mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#traiteur" class="text-creme/70 hover:text-orange-dore transition-colors duration-300">Service Traiteur</a></li>
+                        <li><a href="#" class="text-creme/70 hover:text-orange-dore transition-colors duration-300">Événements Privés</a></li>
+                        <li><a href="#" class="text-creme/70 hover:text-orange-dore transition-colors duration-300">Cours de Cuisine</a></li>
+                        <li><a href="#" class="text-creme/70 hover:text-orange-dore transition-colors duration-300">Catering d'Entreprise</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-lg mb-4">Contact Général</h4>
+                    <p class="text-creme/70 mb-2">contact@artisanat-culinaire.fr</p>
+                    <p class="text-creme/70 mb-4">04 90 00 00 00</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-creme/70 hover:text-orange-dore transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-creme/70 hover:text-orange-dore transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.213c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-creme/70 hover:text-orange-dore transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-creme/70 hover:text-orange-dore transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm4.441 16.892c-2.102.144-6.784.144-8.883 0C5.279 16.736 5.02 15.705 5 12c.02-3.705.279-4.736 2.558-4.892 2.099-.144 6.782-.144 8.883 0C18.721 7.264 18.98 8.295 19 12c-.02 3.705-.279 4.736-2.559 4.892zM10 9.658l4.917 2.338L10 14.342V9.658z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-creme/20 mt-8 pt-8 text-center">
+                <p class="text-creme/50 text-sm">
+                    © 2024 Artisanat Culinaire du Sud. Tous droits réservés. | 
+                    <a href="#" class="hover:text-orange-dore transition-colors duration-300">Mentions légales</a> | 
+                    <a href="#" class="hover:text-orange-dore transition-colors duration-300">Politique de confidentialité</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+/* ======================================================
+   DONNÉES — ÉTABLISSEMENTS
+====================================================== */
+const establishments = [
+  {
+    id: 1,
+    name: "Paëlla Pablo",
+    location: "Hérault",
+    address: "Marchés de Lunel, Mauguio, Sommières, Montpellier",
+    hours: "Selon les marchés",
+    phone: "06 00 00 00 01",
+    menuUrl: "carte/pp-carte.html"
+  },
+  {
+    id: 2,
+    name: "Rôtisserie de Sasha",
+    location: "Baillargues",
+    address: "Centre-ville",
+    hours: "Midi & soir",
+    phone: "06 00 00 00 02",
+    menuUrl: "carte/carte.html"
+  },
+  {
+    id: 3,
+    name: "Pouletterie de Rachel",
+    location: "Lunel-Viel",
+    address: "Centre du village",
+    hours: "Midi & soir",
+    phone: "06 00 00 00 03",
+    menuUrl: "carte/carte2.html"
+  }
+];
+
+/* ======================================================
+   HEADER — SCROLL TRANSPARENT → SOLIDE
+====================================================== */
+window.addEventListener("scroll", () => {
+  const header = document.getElementById("main-header");
+  if (!header) return;
+
+  if (window.scrollY > 80) {
+    header.classList.add("header-solid");
+    header.classList.remove("header-transparent");
+  } else {
+    header.classList.add("header-transparent");
+    header.classList.remove("header-solid");
+  }
+});
+
+/* ======================================================
+   MENU MOBILE
+====================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+  }
+});
+
+/* ======================================================
+   SCROLL SMOOTH
+====================================================== */
+function scrollToSection(id) {
+  const section = document.getElementById(id);
+  if (section) {
+    section.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+/* ======================================================
+   MODALE — OUVERTURE ACTIVITÉ
+====================================================== */
+function handleActivityClick(id) {
+  const e = establishments.find(item => item.id === id);
+  if (!e) return;
+
+  const modal = document.getElementById("activityModal");
+  const content = document.getElementById("modalContent");
+  if (!modal || !content) return;
+
+  content.innerHTML = `
+    <div class="flex items-center mb-4">
+      <div class="w-12 h-12 bg-orange-dore rounded-full flex items-center justify-center mr-4">
+        <span class="text-noir font-serif font-bold text-lg">
+          ${e.name.charAt(0)}
+        </span>
+      </div>
+      <div>
+        <h3 class="text-xl font-serif text-brun">${e.name}</h3>
+        <p class="text-orange-dore font-medium">${e.location}</p>
+      </div>
+    </div>
+
+    <div class="space-y-2 text-brun-clair mb-6">
+      <p>
+  📍 
+  <a 
+    href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.address)}"
+    target="_blank"
+    rel="noopener"
+    class="text-orange-dore font-medium hover:underline"
+  >
+    ${e.address}
+  </a>
+</p>
+
+      <p>🕒 ${e.hours}</p>
+      <p>
+  📞 
+  <a href="tel:${e.phone.replace(/\s+/g, '')}" 
+     class="text-orange-dore font-medium hover:underline">
+    ${e.phone}
+  </a>
+</p>
+
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <button
+        onclick="handleContact(${e.id})"
+        class="w-full bg-brun text-creme py-3 rounded-lg font-medium hover:bg-brun-clair transition">
+        Contacter cet établissement
+      </button>
+
+      <a
+        href="${e.menuUrl}"
+        target="_blank"
+        class="w-full text-center border-2 border-brun text-brun py-3 rounded-lg font-medium hover:bg-brun hover:text-creme transition">
+        Voir la carte
+      </a>
+    </div>
+  `;
+
+  modal.classList.remove("hidden");
+}
+
+/* ======================================================
+   MODALE — FERMETURE
+====================================================== */
+function closeActivityModal() {
+  const modal = document.getElementById("activityModal");
+  if (modal) modal.classList.add("hidden");
+}
+
+/* Fermeture au clic sur le fond */
+document.addEventListener("click", (e) => {
+  const modal = document.getElementById("activityModal");
+  if (!modal) return;
+
+  if (e.target === modal) {
+    closeActivityModal();
+  }
+});
+
+/* ======================================================
+   CONTACT — MAILTO
+====================================================== */
+function handleContact(id) {
+  const e = establishments.find(item => item.id === id);
+  if (!e) return;
+
+  const subject = encodeURIComponent(`Contact - ${e.name}`);
+  const body = encodeURIComponent(
+    `Bonjour,\n\nJe souhaite vous contacter concernant ${e.name}.\n\nMerci.`
+  );
+
+  window.location.href =
+    `mailto:contact@artisanat-culinaire.fr?subject=${subject}&body=${body}`;
+}
+
+/* ======================================================
+   MODALE — RÉSERVATION
+====================================================== */
+function handleReservation() {
+  const modalHtml = `
+    <div class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-6 relative">
+        <button onclick="closeReservationModal()"
+          class="absolute top-4 right-4 text-xl text-brun hover:text-orange-dore">
+          &times;
+        </button>
+
+        <h3 class="text-2xl font-serif text-brun mb-4">
+          Réserver un événement
+        </h3>
+
+        <form id="reservationForm" class="space-y-4">
+          <input required type="text" placeholder="Nom complet"
+            class="w-full p-3 border rounded-lg">
+
+          <input required type="email" placeholder="Email"
+            class="w-full p-3 border rounded-lg">
+
+          <input required type="tel" placeholder="Téléphone"
+            class="w-full p-3 border rounded-lg">
+
+          <textarea required placeholder="Votre demande"
+            class="w-full p-3 border rounded-lg"></textarea>
+
+          <button type="submit"
+            class="w-full bg-orange-dore text-noir py-3 rounded-lg font-medium hover:bg-orange-pale">
+            Envoyer
+          </button>
+        </form>
+      </div>
+    </div>
+  `;
+
+  const wrapper = document.createElement("div");
+  wrapper.id = "reservationModal";
+  wrapper.innerHTML = modalHtml;
+  document.body.appendChild(wrapper);
+
+  document
+    .getElementById("reservationForm")
+    .addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Demande envoyée !");
+      closeReservationModal();
+    });
+}
+
+function closeReservationModal() {
+  const modal = document.getElementById("reservationModal");
+  if (modal) modal.remove();
+}
+
+/* ======================================================
+   ANIMATIONS — INTERSECTION OBSERVER
+====================================================== */
+const observer = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate-fade-in");
+      }
+    });
+  },
+  { threshold: 0.1 }
+);
+
+document.querySelectorAll("section").forEach(section => {
+  observer.observe(section);
+});
+
+/* ======================================================
+   SÉCURITÉ — LOG DE DÉMARRAGE
+====================================================== */
+console.log("✅ Script chargé correctement");
+
+
+
+</script>
+<script>
+  const slider = document.querySelector('.image-slider');
+
+  if (slider) {
+    let isTouching = false;
+
+    slider.addEventListener('touchstart', () => {
+      isTouching = true;
+      slider.style.animationPlayState = 'paused';
+    });
+
+    slider.addEventListener('touchend', () => {
+      setTimeout(() => {
+        if (!isTouching) return;
+        slider.style.animationPlayState = 'running';
+        isTouching = false;
+      }, 1500);
+    });
+  }
+</script>
+
+
+    <!-- POPUP ACTIVITÉ -->
+<div id="activityModal" class="fixed inset-0 bg-black/60 hidden z-50 flex items-center justify-center px-4">
+    <div class="bg-creme rounded-2xl max-w-md w-full p-6 relative">
+        
+        <!-- CROIX -->
+        <button onclick="closeActivityModal()"
+            class="absolute top-4 right-4 text-2xl text-brun hover:text-orange-dore">
+            &times;
+        </button>
+
+        <!-- CONTENU -->
+        <div id="modalContent"></div>
+
+    </div>
+</div>
+
+</body>
+</html>
